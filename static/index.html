@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraChat - Premium AI Assistant</title>
+    
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX CSS for beautiful math formula rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    
+    <!-- Highlight.js CSS for code syntax highlighting (Tokyo Night Theme) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/tokyo-night-dark.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <div class="logo-icon"></div>
+                    <h1>AuraChat</h1>
+                </div>
+                <button class="icon-btn mobile-only-btn" id="close-sidebar-btn" aria-label="Close Sidebar">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <button class="new-chat-btn" id="new-chat-btn">
+                <i data-lucide="plus"></i>
+                <span>New Conversation</span>
+            </button>
+            
+            <div class="chat-history-container">
+                <div class="history-label">Recent Conversations</div>
+                <ul class="chat-history-list" id="chat-history-list">
+                    <!-- Dynamic chat sessions list loaded from localStorage -->
+                </ul>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="developer-info">
+                    <div class="avatar-small">S</div>
+                    <div class="developer-text">
+                        <span class="name">Sagar</span>
+                        <span class="role">Developer Portfolio</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            
+            <!-- TOP NAVBAR -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <button class="icon-btn sidebar-toggle-btn" id="toggle-sidebar-btn" aria-label="Toggle Sidebar">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="current-chat-info">
+                        <h2 id="current-chat-title">New Conversation</h2>
+                        <span class="model-badge" id="navbar-model-badge">GPT-3.5 Turbo</span>
+                    </div>
+                </div>
+                <div class="navbar-right">
+                    <button class="icon-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+                        <i data-lucide="sun" class="sun-icon"></i>
+                        <i data-lucide="moon" class="moon-icon"></i>
+                    </button>
+                    <button class="icon-btn" id="tts-global-btn" title="Toggle Read Aloud" aria-label="Toggle Voice Out">
+                        <i data-lucide="volume-2" class="voice-on-icon"></i>
+                        <i data-lucide="volume-x" class="voice-off-icon"></i>
+                    </button>
+                    <button class="icon-btn" id="toggle-config-btn" title="AI Settings" aria-label="Toggle Configuration">
+                        <i data-lucide="sliders"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- CHAT AREA -->
+            <section class="chat-viewport" id="chat-viewport">
+                
+                <!-- Welcome screen (Empty State) -->
+                <div class="welcome-container" id="welcome-container">
+                    <div class="welcome-icon-glow">
+                        <div class="welcome-logo"></div>
+                    </div>
+                    <h2 class="welcome-heading">How can I help you today?</h2>
+                    <p class="welcome-subheading">Ask me anything, write code, analyze data, or brainstorm concepts using advanced AI models.</p>
+                    
+                    <div class="welcome-cards-grid">
+                        <button class="welcome-card" data-prompt="Explain quantum computing in simple terms for a beginner.">
+                            <div class="card-icon"><i data-lucide="cpu"></i></div>
+                            <h3>Explain Concepts</h3>
+                            <p>"Explain quantum computing in simple terms..."</p>
+                        </button>
+                        <button class="welcome-card" data-prompt="Write a Python function to parse JSON files and handle exceptions.">
+                            <div class="card-icon"><i data-lucide="code-2"></i></div>
+                            <h3>Write & Debug Code</h3>
+                            <p>"Write a Python function to parse JSON..."</p>
+                        </button>
+                        <button class="welcome-card" data-prompt="Brainstorm 5 unique startup ideas matching clean energy and software.">
+                            <div class="card-icon"><i data-lucide="sparkles"></i></div>
+                            <h3>Brainstorm Ideas</h3>
+                            <p>"Brainstorm startup ideas matching clean energy..."</p>
+                        </button>
+                        <button class="welcome-card" data-prompt="Help me write a professional follow-up email after a job interview.">
+                            <div class="card-icon"><i data-lucide="mail"></i></div>
+                            <h3>Draft Content</h3>
+                            <p>"Draft a professional follow-up email..."</p>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Chat Messages Area -->
+                <div class="messages-list" id="messages-list">
+                    <!-- Dynamic message bubbles populated by JavaScript -->
+                </div>
+            </section>
+            
+            <!-- CHAT INPUT CONTROLS -->
+            <footer class="input-panel">
+                <div class="input-container-wrapper">
+                    <div class="input-container">
+                        <button class="icon-btn voice-input-btn" id="voice-input-btn" title="Voice Input (Speech-to-Text)" aria-label="Speech Input">
+                            <i data-lucide="mic"></i>
+                            <div class="pulse-ring"></div>
+                        </button>
+                        <textarea class="message-input" id="message-input" placeholder="Type a message or use voice input..." rows="1" maxlength="4000"></textarea>
+                        <button class="send-btn" id="send-btn" title="Send Message" aria-label="Send Message" disabled>
+                            <i data-lucide="arrow-up"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-footer-info">
+                    <span>AuraChat can make mistakes. Verify important information. Stored locally in your browser.</span>
+                </div>
+            </footer>
+        </main>
+        
+        <!-- SETTINGS PANEL (RIGHT SIDEBAR) -->
+        <aside class="config-panel" id="config-panel">
+            <div class="config-header">
+                <h3>AI Parameter Settings</h3>
+                <button class="icon-btn" id="close-config-btn" aria-label="Close Config Settings">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <div class="config-body">
+                <!-- API Setup Section -->
+                <div class="config-section">
+                    <label class="section-title">API Settings</label>
+                    
+                    <div class="input-group">
+                        <label for="provider-select">Provider</label>
+                        <select id="provider-select" class="form-select">
+                            <option value="openai">OpenAI API</option>
+                            <option value="gemini">Google Gemini API</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="api-key-input">API Key</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="api-key-input" class="form-input" placeholder="sk-proj-... (saved locally)">
+                            <button class="password-toggle-btn" id="toggle-key-visibility-btn" type="button" aria-label="Toggle Password Visibility">
+                                <i data-lucide="eye"></i>
+                            </button>
+                        </div>
+                        <span class="helper-text">Your API keys are stored securely on your local device and never sent to any server other than the proxy.</span>
+                    </div>
+                </div>
+                
+                <!-- Model Config Section -->
+                <div class="config-section">
+                    <label class="section-title">Model Options</label>
+                    
+                    <div class="input-group">
+                        <label for="model-select">Model Version</label>
+                        <select id="model-select" class="form-select">
+                            <!-- Populated dynamically via JS -->
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <div class="slider-label-row">
+                            <label for="temperature-slider">Temperature</label>
+                            <span class="slider-value" id="temperature-val">0.7</span>
+                        </div>
+                        <input type="range" id="temperature-slider" class="form-slider" min="0" max="1.5" step="0.1" value="0.7">
+                        <div class="slider-guides">
+                            <span>Precise</span>
+                            <span>Balanced</span>
+                            <span>Creative</span>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <div class="slider-label-row">
+                            <label for="max-tokens-slider">Max Output Tokens</label>
+                            <span class="slider-value" id="max-tokens-val">1024</span>
+                        </div>
+                        <input type="range" id="max-tokens-slider" class="form-slider" min="256" max="4096" step="128" value="1024">
+                    </div>
+                </div>
+                
+                <!-- System instructions / Persona -->
+                <div class="config-section">
+                    <label class="section-title">System Persona</label>
+                    
+                    <div class="input-group">
+                        <label for="persona-presets">Preset Persona</label>
+                        <select id="persona-presets" class="form-select">
+                            <option value="default">Default AI Assistant</option>
+                            <option value="coder">Senior Fullstack Developer</option>
+                            <option value="analyst">Data Analyst & Researcher</option>
+                            <option value="creative">Creative Writer & Brainstormer</option>
+                            <option value="sassy">Sassy & Wittily Sarcastic</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="system-prompt-textarea">Custom Instruction</label>
+                        <textarea id="system-prompt-textarea" class="form-textarea" rows="4" placeholder="You are a helpful assistant..."></textarea>
+                    </div>
+                </div>
+                
+                <!-- Session Actions -->
+                <div class="config-section">
+                    <label class="section-title">Actions</label>
+                    
+                    <button class="action-btn-outline" id="export-chat-btn">
+                        <i data-lucide="download"></i>
+                        <span>Export Chat History</span>
+                    </button>
+                    
+                    <button class="action-btn-danger" id="clear-all-data-btn">
+                        <i data-lucide="trash-2"></i>
+                        <span>Delete All Saved Data</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+    
+    <!-- CDNs: Lucide Icons, Marked (Markdown), Highlight.js, KaTeX -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <!-- Highlight.js language packs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+    
+    <!-- Main JS Application script -->
+    <script src="js/app.js"></script>
+</body>
+</html>
