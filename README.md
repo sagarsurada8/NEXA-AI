@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AuraChat - Premium AI Chatbot Interface & Dynamic Backend Proxy
 
 A state-of-the-art, high-performance, and beautifully designed AI Chatbot interface and dynamic proxy. Built with a Flask backend and a modern glassmorphic vanilla JavaScript frontend, AuraChat provides a seamless and configurable chat environment for interacting with top-tier AI models from **OpenAI** and **Google Gemini**.
@@ -106,3 +107,6 @@ To test the application, you can:
 2. Choose your preferred **API Provider** (OpenAI or Gemini).
 3. Paste your **API Key** into the input field (it will be saved locally inside your browser and will not be leaked or exposed).
 4. Select a model version and send a message!
+=======
+# ai_chatbot
+>>>>>>> d57c2bd8700144d7fffabf778afc5f72afe5a1bf
