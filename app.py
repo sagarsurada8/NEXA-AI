@@ -1,66 +1,100 @@
+import os
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from chatbot import chatbot_response
-import os
+from chatbot import (
+    chatbot_response,
+    verify_api_key,
+    get_env_key_status,
+    ProviderAPIError,
+)
 
 # Initialize Flask app, configuring static files to be served from the 'static' folder
 app = Flask(__name__, static_folder="static", static_url_path="")
-CORS(app) # Enable CORS for all routes to prevent cross-origin issues during testing
+CORS(app)
+
 
 @app.route("/")
 def index():
-    # Serve index.html from static folder
     return app.send_static_file("index.html")
+
+
+@app.route("/api/status", methods=["GET"])
+def api_status():
+    """Report server readiness and whether .env fallback keys are configured (without exposing secrets)."""
+    return jsonify({
+        "status": "ok",
+        "env_keys": get_env_key_status(),
+    })
+
+
+@app.route("/api/verify-key", methods=["POST"])
+def verify_key_route():
+    """Verify an API key (or .env fallback) for OpenAI or Google Gemini."""
+    try:
+        data = request.get_json() or {}
+        provider = data.get("provider", "openai")
+        api_key = data.get("api_key")
+        result = verify_api_key(provider=provider, api_key=api_key)
+        return jsonify(result)
+    except ProviderAPIError as pe:
+        return jsonify({"valid": False, "error": str(pe), "code": pe.code}), pe.status_code
+    except Exception as e:
+        return jsonify({"valid": False, "error": f"Verification error: {str(e)}", "code": "server_error"}), 500
+
 
 @app.route("/chat", methods=["POST"])
 def chat():
     try:
         data = request.get_json() or {}
-        
-        # Extract inputs
+
         user_message = data.get("message")
         api_key = data.get("api_key")
         provider = data.get("provider", "openai")
         model = data.get("model")
-        
-        # Type convert optional parameters
+        history = data.get("history")
+        system_prompt = data.get("system_prompt")
+
         temperature = data.get("temperature")
         if temperature is not None:
             try:
                 temperature = float(temperature)
-            except ValueError:
+            except (TypeError, ValueError):
                 temperature = 0.7
-                
+
         max_tokens = data.get("max_tokens")
         if max_tokens is not None:
             try:
                 max_tokens = int(max_tokens)
-            except ValueError:
-                max_tokens = 1000
-                
-        system_prompt = data.get("system_prompt")
-        
-        # Call the updated chatbot response handler
-        reply = chatbot_response(
+            except (TypeError, ValueError):
+                max_tokens = 1024
+
+        result = chatbot_response(
             user_input=user_message,
             api_key=api_key,
             provider=provider,
             model=model,
             temperature=temperature,
             max_tokens=max_tokens,
-            system_prompt=system_prompt
+            system_prompt=system_prompt,
+            history=history,
+            return_meta=True,
         )
-        
-        return jsonify({"reply": reply})
-        
+
+        return jsonify({
+            "reply": result["reply"],
+            "provider": result["provider"],
+            "model": result.get("model"),
+            "using_env": result["using_env"],
+        })
+
+    except ProviderAPIError as pe:
+        return jsonify({"error": str(pe), "code": pe.code}), pe.status_code
     except ValueError as ve:
-        # Client validation errors (e.g. missing keys or blank inputs)
-        return jsonify({"error": str(ve)}), 400
+        return jsonify({"error": str(ve), "code": "validation_error"}), 400
     except Exception as e:
-        # Server-side API or runtime errors
-        return jsonify({"error": f"An error occurred: {str(e)}"}), 500
+        return jsonify({"error": f"An unexpected error occurred: {str(e)}", "code": "server_error"}), 500
+
 
 if __name__ == "__main__":
-    # Run the server on host 0.0.0.0 and port 5000 for local deployment visibility
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port, debug=True)

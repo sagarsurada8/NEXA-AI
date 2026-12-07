@@ -3,75 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AuraChat - Premium AI Assistant</title>
-    
-    <!-- Google Fonts: Outfit & Inter -->
+    <title>Nexa AI — Spatial Intelligence Studio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='50%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23c084fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b16'/%3E%3Cpolygon points='32,10 52,22 52,42 32,54 12,42 12,22' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M22 40V24L42 40V24' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='10' r='3' fill='%2322d3ee'/%3E%3Ccircle cx='52' cy='42' r='3' fill='%23c084fc'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- KaTeX CSS for beautiful math formula rendering -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- KaTeX CSS for math formula rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-    
-    <!-- Highlight.js CSS for code syntax highlighting (Tokyo Night Theme) -->
+
+    <!-- Highlight.js CSS for code syntax highlighting -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/tokyo-night-dark.min.css">
-    
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="app-container">
-        
+    <!-- Full-screen Three.js Interactive 3D Neural Field -->
+    <canvas id="three-bg-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-aurora" aria-hidden="true"></div>
+
+    <!-- Mobile Backdrop -->
+    <div class="mobile-backdrop" id="mobile-backdrop"></div>
+
+    <!-- Toast Notification Stack -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <div class="app-container" id="app-container">
+
         <!-- SIDEBAR -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="logo-area">
-                    <div class="logo-icon"></div>
-                    <h1>AuraChat</h1>
+                    <div class="logo-mark" aria-hidden="true">
+                        <svg class="nexa-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="nexaPrismGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#22d3ee"/>
+                                    <stop offset="50%" stop-color="#6366f1"/>
+                                    <stop offset="100%" stop-color="#c084fc"/>
+                                </linearGradient>
+                                <linearGradient id="nexaCoreFill" x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
+                                    <stop offset="100%" stop-color="#a855f7" stop-opacity="0.22"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon class="logo-hex-outer" points="32,5 55,18.5 55,45.5 32,59 9,45.5 9,18.5" fill="url(#nexaCoreFill)" stroke="url(#nexaPrismGrad)" stroke-width="2.6"/>
+                            <ellipse class="logo-orbit" cx="32" cy="32" rx="25" ry="10" transform="rotate(-24 32 32)" stroke="url(#nexaPrismGrad)" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.85"/>
+                            <path class="logo-n-glyph" d="M22 41V23L42 41V23" stroke="white" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle class="logo-node node-a" cx="22" cy="23" r="2.6" fill="#22d3ee"/>
+                            <circle class="logo-node node-b" cx="42" cy="41" r="2.6" fill="#c084fc"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text-group">
+                        <h1>Nexa AI</h1>
+                        <span class="logo-tagline">Neural Studio</span>
+                    </div>
                 </div>
                 <button class="icon-btn mobile-only-btn" id="close-sidebar-btn" aria-label="Close Sidebar">
                     <i data-lucide="x"></i>
                 </button>
             </div>
-            
+
             <button class="new-chat-btn" id="new-chat-btn">
-                <i data-lucide="plus"></i>
+                <i data-lucide="sparkles"></i>
                 <span>New Conversation</span>
+                <span class="btn-sheen" aria-hidden="true"></span>
             </button>
-            
+
+            <div class="sidebar-search-wrap">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="history-search-input" class="history-search-input" placeholder="Search conversations..." aria-label="Search conversations">
+            </div>
+
             <div class="chat-history-container">
-                <div class="history-label">Recent Conversations</div>
+                <div class="history-label">
+                    <span>Conversations</span>
+                    <span class="history-count" id="history-count">1</span>
+                </div>
                 <ul class="chat-history-list" id="chat-history-list">
-                    <!-- Dynamic chat sessions list loaded from localStorage -->
+                    <!-- Dynamic chat sessions loaded from localStorage -->
                 </ul>
             </div>
-            
+
             <div class="sidebar-footer">
                 <div class="developer-info">
                     <div class="avatar-small">S</div>
                     <div class="developer-text">
                         <span class="name">Sagar</span>
-                        <span class="role">Developer Portfolio</span>
+                        <span class="role">AI Studio Portfolio</span>
                     </div>
+                    <span class="status-dot-live" title="Workspace Active"></span>
                 </div>
             </div>
         </aside>
-        
+
         <!-- MAIN CONTENT AREA -->
         <main class="main-content">
-            
+
             <!-- TOP NAVBAR -->
             <header class="navbar">
                 <div class="navbar-left">
-                    <button class="icon-btn sidebar-toggle-btn" id="toggle-sidebar-btn" aria-label="Toggle Sidebar">
-                        <i data-lucide="menu"></i>
+                    <button class="icon-btn sidebar-toggle-btn" id="toggle-sidebar-btn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
+                        <i data-lucide="panel-left"></i>
                     </button>
                     <div class="current-chat-info">
                         <h2 id="current-chat-title">New Conversation</h2>
-                        <span class="model-badge" id="navbar-model-badge">GPT-3.5 Turbo</span>
+                        <div class="navbar-meta-row">
+                            <span class="model-badge" id="navbar-model-badge">GPT-4o Mini</span>
+                            <button class="api-status-pill status-checking" id="api-status-pill" type="button" title="Click to configure or verify API Key">
+                                <span class="pill-dot"></span>
+                                <span class="pill-text">Checking API...</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
+
                 <div class="navbar-right">
+                    <button class="icon-btn active-fx" id="fx-toggle-btn" title="Toggle 3D Three.js Field" aria-label="Toggle 3D Background">
+                        <i data-lucide="orbit"></i>
+                    </button>
                     <button class="icon-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
                         <i data-lucide="sun" class="sun-icon"></i>
                         <i data-lucide="moon" class="moon-icon"></i>
@@ -80,53 +133,90 @@
                         <i data-lucide="volume-2" class="voice-on-icon"></i>
                         <i data-lucide="volume-x" class="voice-off-icon"></i>
                     </button>
-                    <button class="icon-btn" id="toggle-config-btn" title="AI Settings" aria-label="Toggle Configuration">
-                        <i data-lucide="sliders"></i>
+                    <button class="icon-btn settings-trigger-btn" id="toggle-config-btn" title="AI & API Settings" aria-label="Toggle Configuration">
+                        <i data-lucide="sliders-horizontal"></i>
                     </button>
                 </div>
             </header>
-            
+
             <!-- CHAT AREA -->
             <section class="chat-viewport" id="chat-viewport">
-                
+
                 <!-- Welcome screen (Empty State) -->
                 <div class="welcome-container" id="welcome-container">
-                    <div class="welcome-icon-glow">
-                        <div class="welcome-logo"></div>
+                    <div class="welcome-hero">
+                        <div class="welcome-3d-badge">
+                            <div class="welcome-ring ring-1"></div>
+                            <div class="welcome-ring ring-2"></div>
+                            <div class="welcome-logo-shell">
+                                <svg class="nexa-hero-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="heroGrad" x1="8" y1="8" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#22d3ee"/>
+                                            <stop offset="50%" stop-color="#6366f1"/>
+                                            <stop offset="100%" stop-color="#c084fc"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <polygon points="40,6 70,23 70,57 40,74 10,57 10,23" fill="rgba(15,23,42,0.72)" stroke="url(#heroGrad)" stroke-width="2.5"/>
+                                    <polygon points="40,14 62,27 62,53 40,66 18,53 18,27" fill="none" stroke="url(#heroGrad)" stroke-width="1" stroke-opacity="0.45"/>
+                                    <path d="M28 51V29L52 51V29" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="40" cy="6" r="3.2" fill="#22d3ee"/>
+                                    <circle cx="70" cy="57" r="3.2" fill="#c084fc"/>
+                                    <circle cx="10" cy="57" r="3.2" fill="#6366f1"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="welcome-chip">
+                            <span class="chip-pulse"></span>
+                            <span>Three.js Spatial Interface • Multi-Provider AI</span>
+                        </div>
+                        <h2 class="welcome-heading">What shall we build together?</h2>
+                        <p class="welcome-subheading">Switch seamlessly between OpenAI and Google Gemini with real-time key verification, multi-turn memory, code highlighting, and voice synthesis.</p>
                     </div>
-                    <h2 class="welcome-heading">How can I help you today?</h2>
-                    <p class="welcome-subheading">Ask me anything, write code, analyze data, or brainstorm concepts using advanced AI models.</p>
-                    
+
                     <div class="welcome-cards-grid">
-                        <button class="welcome-card" data-prompt="Explain quantum computing in simple terms for a beginner.">
-                            <div class="card-icon"><i data-lucide="cpu"></i></div>
-                            <h3>Explain Concepts</h3>
-                            <p>"Explain quantum computing in simple terms..."</p>
+                        <button class="welcome-card" data-prompt="Explain quantum computing in simple terms with a real-world analogy.">
+                            <div class="card-top">
+                                <div class="card-icon"><i data-lucide="cpu"></i></div>
+                                <span class="card-tag">Concept</span>
+                            </div>
+                            <h3>Explain Complex Ideas</h3>
+                            <p>"Explain quantum computing with a simple analogy..."</p>
                         </button>
-                        <button class="welcome-card" data-prompt="Write a Python function to parse JSON files and handle exceptions.">
-                            <div class="card-icon"><i data-lucide="code-2"></i></div>
-                            <h3>Write & Debug Code</h3>
-                            <p>"Write a Python function to parse JSON..."</p>
+                        <button class="welcome-card" data-prompt="Write a clean Python function to parse JSON files safely with custom exception handling and type hints.">
+                            <div class="card-top">
+                                <div class="card-icon"><i data-lucide="code-2"></i></div>
+                                <span class="card-tag">Code</span>
+                            </div>
+                            <h3>Architect & Debug Code</h3>
+                            <p>"Write a Python JSON parser with type hints..."</p>
                         </button>
-                        <button class="welcome-card" data-prompt="Brainstorm 5 unique startup ideas matching clean energy and software.">
-                            <div class="card-icon"><i data-lucide="sparkles"></i></div>
-                            <h3>Brainstorm Ideas</h3>
-                            <p>"Brainstorm startup ideas matching clean energy..."</p>
+                        <button class="welcome-card" data-prompt="Brainstorm 5 innovative AI + clean energy startup ideas with MVP scope.">
+                            <div class="card-top">
+                                <div class="card-icon"><i data-lucide="sparkles"></i></div>
+                                <span class="card-tag">Ideate</span>
+                            </div>
+                            <h3>Brainstorm Products</h3>
+                            <p>"5 AI + clean energy startup ideas with MVP scope..."</p>
                         </button>
-                        <button class="welcome-card" data-prompt="Help me write a professional follow-up email after a job interview.">
-                            <div class="card-icon"><i data-lucide="mail"></i></div>
-                            <h3>Draft Content</h3>
-                            <p>"Draft a professional follow-up email..."</p>
+                        <button class="welcome-card" data-prompt="Write a concise, persuasive follow-up email after a software engineering interview.">
+                            <div class="card-top">
+                                <div class="card-icon"><i data-lucide="mail"></i></div>
+                                <span class="card-tag">Writing</span>
+                            </div>
+                            <h3>Draft & Refine Content</h3>
+                            <p>"Persuasive follow-up email after an interview..."</p>
                         </button>
                     </div>
                 </div>
-                
+
                 <!-- Chat Messages Area -->
                 <div class="messages-list" id="messages-list">
                     <!-- Dynamic message bubbles populated by JavaScript -->
                 </div>
             </section>
-            
+
             <!-- CHAT INPUT CONTROLS -->
             <footer class="input-panel">
                 <div class="input-container-wrapper">
@@ -135,63 +225,92 @@
                             <i data-lucide="mic"></i>
                             <div class="pulse-ring"></div>
                         </button>
-                        <textarea class="message-input" id="message-input" placeholder="Type a message or use voice input..." rows="1" maxlength="4000"></textarea>
-                        <button class="send-btn" id="send-btn" title="Send Message" aria-label="Send Message" disabled>
-                            <i data-lucide="arrow-up"></i>
-                        </button>
+                        <textarea class="message-input" id="message-input" placeholder="Ask Nexa AI anything, or press Shift+Enter for a new line..." rows="1" maxlength="4000"></textarea>
+                        <div class="composer-right">
+                            <span class="char-counter" id="char-counter">0/4000</span>
+                            <button class="send-btn" id="send-btn" title="Send Message" aria-label="Send Message" disabled>
+                                <i data-lucide="arrow-up"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <div class="input-footer-info">
-                    <span>AuraChat can make mistakes. Verify important information. Stored locally in your browser.</span>
+                    <span>Conversations & keys stay in your browser. Verify important AI outputs.</span>
                 </div>
             </footer>
         </main>
-        
+
         <!-- SETTINGS PANEL (RIGHT SIDEBAR) -->
         <aside class="config-panel" id="config-panel">
             <div class="config-header">
-                <h3>AI Parameter Settings</h3>
+                <div class="config-title-wrap">
+                    <i data-lucide="cpu"></i>
+                    <h3>Studio Settings</h3>
+                </div>
                 <button class="icon-btn" id="close-config-btn" aria-label="Close Config Settings">
                     <i data-lucide="x"></i>
                 </button>
             </div>
-            
+
             <div class="config-body">
                 <!-- API Setup Section -->
                 <div class="config-section">
-                    <label class="section-title">API Settings</label>
-                    
-                    <div class="input-group">
-                        <label for="provider-select">Provider</label>
-                        <select id="provider-select" class="form-select">
-                            <option value="openai">OpenAI API</option>
-                            <option value="gemini">Google Gemini API</option>
-                        </select>
+                    <label class="section-title">API Provider & Key</label>
+
+                    <div class="provider-tabs" role="tablist" aria-label="AI Provider">
+                        <button type="button" class="provider-tab active" data-provider="openai">
+                            <span class="provider-dot openai-dot"></span>
+                            <span>OpenAI</span>
+                        </button>
+                        <button type="button" class="provider-tab" data-provider="gemini">
+                            <span class="provider-dot gemini-dot"></span>
+                            <span>Google Gemini</span>
+                        </button>
                     </div>
-                    
+
+                    <!-- Hidden/synced select for compatibility -->
+                    <select id="provider-select" class="form-select sr-only-select" aria-label="Provider Select">
+                        <option value="openai">OpenAI API</option>
+                        <option value="gemini">Google Gemini API</option>
+                    </select>
+
                     <div class="input-group">
-                        <label for="api-key-input">API Key</label>
+                        <div class="label-with-action">
+                            <label for="api-key-input">API Key</label>
+                            <button type="button" class="mini-link-btn" id="clear-key-btn" title="Clear saved key for this provider">Clear</button>
+                        </div>
                         <div class="password-input-wrapper">
-                            <input type="password" id="api-key-input" class="form-input" placeholder="sk-proj-... (saved locally)">
+                            <input type="password" id="api-key-input" class="form-input" placeholder="sk-proj-... or leave blank for .env" autocomplete="off" spellcheck="false">
                             <button class="password-toggle-btn" id="toggle-key-visibility-btn" type="button" aria-label="Toggle Password Visibility">
                                 <i data-lucide="eye"></i>
                             </button>
                         </div>
-                        <span class="helper-text">Your API keys are stored securely on your local device and never sent to any server other than the proxy.</span>
+
+                        <div class="key-actions-row">
+                            <button type="button" class="verify-key-btn" id="verify-key-btn">
+                                <i data-lucide="shield-check"></i>
+                                <span>Verify API Key</span>
+                            </button>
+                        </div>
+
+                        <div class="key-status-banner info" id="key-status-banner">
+                            <i data-lucide="info"></i>
+                            <span id="key-status-text">Checking API key status...</span>
+                        </div>
                     </div>
                 </div>
-                
+
                 <!-- Model Config Section -->
                 <div class="config-section">
-                    <label class="section-title">Model Options</label>
-                    
+                    <label class="section-title">Model Parameters</label>
+
                     <div class="input-group">
                         <label for="model-select">Model Version</label>
                         <select id="model-select" class="form-select">
                             <!-- Populated dynamically via JS -->
                         </select>
                     </div>
-                    
+
                     <div class="input-group">
                         <div class="slider-label-row">
                             <label for="temperature-slider">Temperature</label>
@@ -204,7 +323,7 @@
                             <span>Creative</span>
                         </div>
                     </div>
-                    
+
                     <div class="input-group">
                         <div class="slider-label-row">
                             <label for="max-tokens-slider">Max Output Tokens</label>
@@ -213,11 +332,11 @@
                         <input type="range" id="max-tokens-slider" class="form-slider" min="256" max="4096" step="128" value="1024">
                     </div>
                 </div>
-                
+
                 <!-- System instructions / Persona -->
                 <div class="config-section">
                     <label class="section-title">System Persona</label>
-                    
+
                     <div class="input-group">
                         <label for="persona-presets">Preset Persona</label>
                         <select id="persona-presets" class="form-select">
@@ -226,46 +345,49 @@
                             <option value="analyst">Data Analyst & Researcher</option>
                             <option value="creative">Creative Writer & Brainstormer</option>
                             <option value="sassy">Sassy & Wittily Sarcastic</option>
+                            <option value="custom">Custom Persona</option>
                         </select>
                     </div>
-                    
+
                     <div class="input-group">
                         <label for="system-prompt-textarea">Custom Instruction</label>
                         <textarea id="system-prompt-textarea" class="form-textarea" rows="4" placeholder="You are a helpful assistant..."></textarea>
                     </div>
                 </div>
-                
+
                 <!-- Session Actions -->
                 <div class="config-section">
-                    <label class="section-title">Actions</label>
-                    
-                    <button class="action-btn-outline" id="export-chat-btn">
+                    <label class="section-title">Workspace Actions</label>
+
+                    <button class="action-btn-outline" id="export-chat-btn" type="button">
                         <i data-lucide="download"></i>
-                        <span>Export Chat History</span>
+                        <span>Export Markdown Transcript</span>
                     </button>
-                    
-                    <button class="action-btn-danger" id="clear-all-data-btn">
+
+                    <button class="action-btn-danger" id="clear-all-data-btn" type="button">
                         <i data-lucide="trash-2"></i>
-                        <span>Delete All Saved Data</span>
+                        <span>Reset All Local Data</span>
                     </button>
                 </div>
             </div>
         </aside>
     </div>
-    
-    <!-- CDNs: Lucide Icons, Marked (Markdown), Highlight.js, KaTeX -->
+
+    <!-- CDNs: Three.js, Lucide Icons, Marked (Markdown), Highlight.js, KaTeX -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-    <!-- Highlight.js language packs -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/css.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
-    
+
+    <!-- Three.js 3D Neural Field Controller -->
+    <script src="js/three-bg.js"></script>
     <!-- Main JS Application script -->
     <script src="js/app.js"></script>
 </body>

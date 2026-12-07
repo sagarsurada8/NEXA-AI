@@ -1,112 +1,61 @@
-<<<<<<< HEAD
-# AuraChat - Premium AI Chatbot Interface & Dynamic Backend Proxy
+# Nexa AI — Spatial Intelligence Studio
 
-A state-of-the-art, high-performance, and beautifully designed AI Chatbot interface and dynamic proxy. Built with a Flask backend and a modern glassmorphic vanilla JavaScript frontend, AuraChat provides a seamless and configurable chat environment for interacting with top-tier AI models from **OpenAI** and **Google Gemini**.
-
-Designed to impress recruiters, this portfolio project demonstrates clean code structure, modular design, full parameter control, voice interactions (speech-to-text & text-to-speech), Markdown/LaTeX rendering, session management stored in browser localStorage, and robust server error boundary handling.
+A modern, animated AI Chatbot workspace and multi-provider Flask backend featuring an interactive **Three.js 3D neural background**, bespoke geometric SVG logo, spatial glassmorphic UI, real-time API key verification, multi-turn conversation memory, voice I/O, and Markdown/LaTeX rendering.
 
 ---
 
-## 🌟 Key Features
+## Key Features
 
-### 🖥️ Stunning Glassmorphic Interface
-- **Premium Aesthetics**: A responsive visual design using vibrant radial background meshes, backdrop filters, clean border systems, and smooth transitions.
-- **Dynamic Light/Dark Themes**: One-click switching that instantly adapts color tokens and syntax highlighting styles, saved to local device preferences.
-- **Collapsible Sidebar Layouts**: Dual-sidebar design that collapses dynamically on tablet and mobile viewports.
+### Spatial Glassmorphism & Three.js 3D Engine
+- **Interactive Three.js Neural Field**: Real-time 3D particle constellation, dynamic synapse connections, and a rotating holographic icosahedron core that responds to mouse parallax, light/dark themes, and AI thinking/voice states.
+- **Custom Animated Brand Logo**: Geometric Nexa AI prism SVG emblem with orbital animation and matching SVG favicon.
+- **Dark & Light Themes**: Seamless theme switching across UI tokens and the Three.js 3D scene.
+- **Responsive Dual-Drawer Workspace**: Collapsible sidebar with conversation search, double-click rename, and studio settings drawer.
 
-### ⚙️ Full Parameter Control Panel
-- **Multi-Provider Support**: Dropdown selector to switch between **OpenAI** and **Google Gemini** API integration dynamically.
-- **Dynamic Key Management**: Safe and local storage of API keys inside the recruiter's browser (`localStorage`). Bypasses hardcoded server keys, ensuring security and ease of testing.
-- **Configurable Sliders**: Custom range controls for **Temperature** (0.0 to 1.5 - precise vs. creative) and **Max Output Tokens**.
-- **System Instructions / Persona Presets**: Instantly update the model's behavior using pre-configured presets (e.g., *Senior Software Engineer*, *Data Analyst*, *Sassy Assistant*) or enter custom system prompts.
+### Reliable API Key Management & Multi-Provider Routing
+- **OpenAI & Google Gemini Support**: Instant provider tab switching (`gpt-4o-mini`, `gpt-4o`, `gpt-4.1-mini`, `gpt-4.1`, `gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-2.0-flash`).
+- **Live Key Verification (`/api/verify-key`)**: Test your API key (or `.env` fallback) directly from Studio Settings and dynamically discover supported models.
+- **Smart Validation & `.env` Fallback (`/api/status`)**: Automatically sanitizes whitespace/quotes, detects cross-provider key mixups (`sk-` vs `AIza`), and surfaces clear status indicators without exposing server secrets.
+- **Multi-Turn Context**: Sends prior session turns to both OpenAI and Gemini for coherent follow-up answers.
 
-### 📝 Rich Content & Media Rendering
-- **Advanced Markdown Parsing**: Renders headings, lists, tables, bold text, and hyperlinks seamlessly.
-- **Code Block Syntax Highlighting**: Leverages `highlight.js` to automatically detect and highlight languages (Python, JS, HTML, Bash, etc.) inside styled code cards.
-- **Interactive Code Actions**: Each code card includes a floating language badge and a "Copy Code" button.
-- **Math/LaTeX Rendering**: Utilizes `KaTeX` to dynamically format mathematical symbols and block equations (e.g., \(E=mc^2\) or multi-line mathematical proofs).
-
-### 🎙️ Interactive Voice Modules
-- **Speech-to-Text (STT)**: Built-in microphone toggle using browser Web Speech API for voice dictation.
-- **Text-to-Speech (TTS)**: Voice synthesis toggle allowing AuraChat to read assistant responses aloud in real-time, with play/stop control on individual bubbles.
-
-### 💾 Session History Manager
-- **Local Conversational Logs**: Saves all active chat threads, custom prompt configs, and message histories locally.
-- **Thread CRUD**: Easily start new chats, double-click conversation items in the sidebar to rename them, and delete active sessions.
-- **Export Transcripts**: Export the current chat history as a clean, professionally formatted Markdown document (`.md`) with a single click.
+### Rich Rendering & Voice Tools
+- **Markdown, Code & LaTeX**: Powered by `marked.js`, `highlight.js`, and `KaTeX`, with per-block language headers and one-click copy.
+- **Voice Input & Read Aloud**: Web Speech API dictation (`STT`) and speech synthesis (`TTS`).
+- **Export & Local Persistence**: Conversations and browser keys stay in `localStorage`, with one-click Markdown transcript export.
 
 ---
 
-## 🛠️ Tech Stack
-
-- **Backend**: Python 3.12, Flask, Flask-CORS, Python-Dotenv, OpenAI SDK (v1.x+), Google GenerativeAI SDK
-- **Frontend**: Semantic HTML5, Vanilla CSS3 (Custom Variables, Flexbox, Grid, Animations), Vanilla JavaScript ES6
-- **Integrations**: Marked.js (Markdown), Highlight.js (Code highlighting), KaTeX (LaTeX math), Lucide (SVG Icons)
-
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```text
-├── .env                  # Server-side API key configuration fallback
+├── .env                  # Optional server-side API key fallback (OPENAI_API_KEY / GEMINI_API_KEY)
 ├── requirements.txt      # Python dependencies
-├── app.py                # Flask entry point & route definitions
-├── chatbot.py            # API request controller (OpenAI/Gemini router)
-└── static/               # Frontend Static Assets
-    ├── index.html        # Main single page application HTML template
+├── app.py                # Flask server (/chat, /api/status, /api/verify-key)
+├── chatbot.py            # OpenAI & Google Gemini router, validation, and history formatting
+└── static/
+    ├── index.html        # Single-page studio layout & SVG logo
     ├── css/
-    │   └── style.css     # UI design system, glassmorphic layout, and themes
+    │   └── style.css     # Spatial glassmorphism theme, animations, responsive rules
     └── js/
-        └── app.js        # Session controller, voice API, and Marked/KaTeX parser
+        ├── three-bg.js   # Three.js 3D neural particles & holographic core controller
+        └── app.js        # Chat session manager, key verification, Markdown/KaTeX/Voice
 ```
 
 ---
 
-## 🚀 Getting Started
+## Running Locally
 
-### Prerequisites
-- Python 3.10 or higher installed.
-- A modern web browser (Google Chrome or Microsoft Edge recommended for voice Speech-to-Text features).
-
-### Installation & Run
-
-1. **Clone or navigate** to the project directory:
-   ```bash
-   cd "ai chat bot"
+1. **Activate the virtual environment** (Windows PowerShell):
+   ```powershell
+   .\venv\Scripts\Activate.ps1
    ```
-
-2. **Activate the Virtual Environment**:
-   * **Windows** (PowerShell):
-     ```powershell
-     .\venv\Scripts\Activate.ps1
-     ```
-   * **Linux/macOS**:
-     ```bash
-     source venv/bin/activate
-     ```
-
-3. **Install Dependencies**:
-   ```bash
+2. **Install dependencies** (if needed):
+   ```powershell
    pip install -r requirements.txt
    ```
-
-4. **Run the Flask Development Server**:
-   ```bash
+3. **Start the Flask server**:
+   ```powershell
    python app.py
    ```
-
-5. **Open in Browser**:
-   Open your browser and navigate to `http://127.0.0.1:5000`.
-
----
-
-## 🔑 Recruiter Configuration Guide
-
-To test the application, you can:
-1. Open the **Parameter Settings panel** (gear/sliders icon in the top navbar).
-2. Choose your preferred **API Provider** (OpenAI or Gemini).
-3. Paste your **API Key** into the input field (it will be saved locally inside your browser and will not be leaked or exposed).
-4. Select a model version and send a message!
-=======
-# ai_chatbot
->>>>>>> d57c2bd8700144d7fffabf778afc5f72afe5a1bf
+4. **Open in browser**:
+   Navigate to `http://127.0.0.1:5000`.
